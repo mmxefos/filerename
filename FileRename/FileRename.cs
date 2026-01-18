@@ -146,17 +146,26 @@ namespace FileRename
                 // ソート
                 if (this.rdoSortName.Checked)
                 {
-                    // 名前ソート
-                    //lst.Sort((a, b) => string.Compare(a.name, b.name));
-                    lst.Sort((a, b) => Tool.getNum(a.name) - Tool.getNum(b.name));
-
+                    // OrderBy を使ったほうが直感的で、比較演算のミスを防げます
+                    lst = lst.OrderBy(x => Tool.getNum(x.name)).ToList();
                 }
                 else
                 {
                     // 日時ソート
-                    lst.Sort((a, b) => a.dt.CompareTo(b.dt));
-                }
+                    lst.Sort((a, b) =>
+                    {
+                        // まず日時で比較
+                        int res = a.dt.CompareTo(b.dt);
 
+                        // 日時が同じ(0)なら、名前（数値）で比較した結果を返す
+                        if (res == 0)
+                        {
+                            res = Tool.getNum(a.name).CompareTo(Tool.getNum(b.name));
+                        }
+
+                        return res;
+                    });
+                }
 
                 // サブタイトル取得
                 string[] subtitle = null;
