@@ -65,12 +65,15 @@ namespace FileRename
             // 
             // menuMain
             // 
+            this.menuMain.GripMargin = new System.Windows.Forms.Padding(2, 2, 0, 2);
+            this.menuMain.ImageScalingSize = new System.Drawing.Size(24, 24);
             this.menuMain.Items.AddRange(new System.Windows.Forms.ToolStripItem[] {
             this.MenuFile,
             this.MenuEdit});
             this.menuMain.Location = new System.Drawing.Point(0, 0);
             this.menuMain.Name = "menuMain";
-            this.menuMain.Size = new System.Drawing.Size(689, 26);
+            this.menuMain.Padding = new System.Windows.Forms.Padding(10, 3, 0, 3);
+            this.menuMain.Size = new System.Drawing.Size(1148, 35);
             this.menuMain.TabIndex = 0;
             this.menuMain.Text = "menuStrip1";
             // 
@@ -79,13 +82,13 @@ namespace FileRename
             this.MenuFile.DropDownItems.AddRange(new System.Windows.Forms.ToolStripItem[] {
             this.MenuEnd});
             this.MenuFile.Name = "MenuFile";
-            this.MenuFile.Size = new System.Drawing.Size(68, 22);
+            this.MenuFile.Size = new System.Drawing.Size(79, 29);
             this.MenuFile.Text = "ファイル";
             // 
             // MenuEnd
             // 
             this.MenuEnd.Name = "MenuEnd";
-            this.MenuEnd.Size = new System.Drawing.Size(100, 22);
+            this.MenuEnd.Size = new System.Drawing.Size(150, 34);
             this.MenuEnd.Text = "終了";
             this.MenuEnd.Click += new System.EventHandler(this.MenuEnd_Click);
             // 
@@ -95,47 +98,50 @@ namespace FileRename
             this.MenuTitle,
             this.MenuOption});
             this.MenuEdit.Name = "MenuEdit";
-            this.MenuEdit.Size = new System.Drawing.Size(44, 22);
+            this.MenuEdit.Size = new System.Drawing.Size(64, 29);
             this.MenuEdit.Text = "編集";
             // 
             // MenuTitle
             // 
             this.MenuTitle.Name = "MenuTitle";
-            this.MenuTitle.Size = new System.Drawing.Size(160, 22);
+            this.MenuTitle.Size = new System.Drawing.Size(216, 34);
             this.MenuTitle.Text = "タイトル入力...";
             this.MenuTitle.Click += new System.EventHandler(this.MenuTitle_Click);
             // 
             // MenuOption
             // 
             this.MenuOption.Name = "MenuOption";
-            this.MenuOption.Size = new System.Drawing.Size(160, 22);
+            this.MenuOption.Size = new System.Drawing.Size(216, 34);
             this.MenuOption.Text = "オプション...";
             this.MenuOption.Click += new System.EventHandler(this.MenuOption_Click);
             // 
             // label1
             // 
             this.label1.AutoSize = true;
-            this.label1.Location = new System.Drawing.Point(34, 41);
+            this.label1.Location = new System.Drawing.Point(57, 57);
+            this.label1.Margin = new System.Windows.Forms.Padding(5, 0, 5, 0);
             this.label1.Name = "label1";
-            this.label1.Size = new System.Drawing.Size(48, 13);
+            this.label1.Size = new System.Drawing.Size(69, 18);
             this.label1.TabIndex = 1;
             this.label1.Text = "フォルダ：";
             // 
             // label2
             // 
             this.label2.AutoSize = true;
-            this.label2.Location = new System.Drawing.Point(9, 67);
+            this.label2.Location = new System.Drawing.Point(15, 93);
+            this.label2.Margin = new System.Windows.Forms.Padding(5, 0, 5, 0);
             this.label2.Name = "label2";
-            this.label2.Size = new System.Drawing.Size(73, 13);
+            this.label2.Size = new System.Drawing.Size(107, 18);
             this.label2.TabIndex = 2;
             this.label2.Text = "検索文字列：";
             // 
             // label3
             // 
             this.label3.AutoSize = true;
-            this.label3.Location = new System.Drawing.Point(9, 93);
+            this.label3.Location = new System.Drawing.Point(15, 129);
+            this.label3.Margin = new System.Windows.Forms.Padding(5, 0, 5, 0);
             this.label3.Name = "label3";
-            this.label3.Size = new System.Drawing.Size(73, 13);
+            this.label3.Size = new System.Drawing.Size(107, 18);
             this.label3.TabIndex = 3;
             this.label3.Text = "置換文字列：";
             // 
@@ -144,9 +150,10 @@ namespace FileRename
             this.txtFolder.AllowDrop = true;
             this.txtFolder.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
             | System.Windows.Forms.AnchorStyles.Right)));
-            this.txtFolder.Location = new System.Drawing.Point(88, 38);
+            this.txtFolder.Location = new System.Drawing.Point(147, 53);
+            this.txtFolder.Margin = new System.Windows.Forms.Padding(5, 4, 5, 4);
             this.txtFolder.Name = "txtFolder";
-            this.txtFolder.Size = new System.Drawing.Size(533, 20);
+            this.txtFolder.Size = new System.Drawing.Size(886, 25);
             this.txtFolder.TabIndex = 4;
             this.txtFolder.DragDrop += new System.Windows.Forms.DragEventHandler(this.txtFolder_DragDrop);
             this.txtFolder.DragEnter += new System.Windows.Forms.DragEventHandler(this.txtFolder_DragEnter);
@@ -155,9 +162,10 @@ namespace FileRename
             // 
             this.txtSearch.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
             | System.Windows.Forms.AnchorStyles.Right)));
-            this.txtSearch.Location = new System.Drawing.Point(88, 64);
+            this.txtSearch.Location = new System.Drawing.Point(147, 89);
+            this.txtSearch.Margin = new System.Windows.Forms.Padding(5, 4, 5, 4);
             this.txtSearch.Name = "txtSearch";
-            this.txtSearch.Size = new System.Drawing.Size(405, 20);
+            this.txtSearch.Size = new System.Drawing.Size(672, 25);
             this.txtSearch.TabIndex = 5;
             this.toolTip1.SetToolTip(this.txtSearch, "正規表現が使用可能\r\n.(ピリオド)\t任意の一文字(ただし [] 内ではピリオド文字)\r\n[ ]\t[]内のどれか1文字\r\n[ - ]\t連続した文字範囲の1文字\r\n" +
         "^\t文字列の先頭\r\n$\t文字列の末尾\r\n*\t直前の文字が0回以上繰り返す\r\n+\t直前の文字が1回以上繰り返す\r\n?\t直前の文字が0回または1回繰り返す");
@@ -166,18 +174,21 @@ namespace FileRename
             // 
             this.txtReplace.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
             | System.Windows.Forms.AnchorStyles.Right)));
-            this.txtReplace.Location = new System.Drawing.Point(88, 90);
+            this.txtReplace.Location = new System.Drawing.Point(147, 125);
+            this.txtReplace.Margin = new System.Windows.Forms.Padding(5, 4, 5, 4);
             this.txtReplace.Name = "txtReplace";
-            this.txtReplace.Size = new System.Drawing.Size(405, 20);
+            this.txtReplace.Size = new System.Drawing.Size(672, 25);
             this.txtReplace.TabIndex = 6;
             // 
             // groupBox1
             // 
             this.groupBox1.Controls.Add(this.rdoSortDt);
             this.groupBox1.Controls.Add(this.rdoSortName);
-            this.groupBox1.Location = new System.Drawing.Point(88, 116);
+            this.groupBox1.Location = new System.Drawing.Point(147, 161);
+            this.groupBox1.Margin = new System.Windows.Forms.Padding(5, 4, 5, 4);
             this.groupBox1.Name = "groupBox1";
-            this.groupBox1.Size = new System.Drawing.Size(162, 38);
+            this.groupBox1.Padding = new System.Windows.Forms.Padding(5, 4, 5, 4);
+            this.groupBox1.Size = new System.Drawing.Size(270, 53);
             this.groupBox1.TabIndex = 7;
             this.groupBox1.TabStop = false;
             this.groupBox1.Text = "ソート";
@@ -185,9 +196,10 @@ namespace FileRename
             // rdoSortDt
             // 
             this.rdoSortDt.AutoSize = true;
-            this.rdoSortDt.Location = new System.Drawing.Point(96, 15);
+            this.rdoSortDt.Location = new System.Drawing.Point(160, 21);
+            this.rdoSortDt.Margin = new System.Windows.Forms.Padding(5, 4, 5, 4);
             this.rdoSortDt.Name = "rdoSortDt";
-            this.rdoSortDt.Size = new System.Drawing.Size(49, 17);
+            this.rdoSortDt.Size = new System.Drawing.Size(69, 22);
             this.rdoSortDt.TabIndex = 1;
             this.rdoSortDt.Text = "日時";
             this.rdoSortDt.UseVisualStyleBackColor = true;
@@ -196,9 +208,10 @@ namespace FileRename
             // 
             this.rdoSortName.AutoSize = true;
             this.rdoSortName.Checked = true;
-            this.rdoSortName.Location = new System.Drawing.Point(41, 15);
+            this.rdoSortName.Location = new System.Drawing.Point(68, 21);
+            this.rdoSortName.Margin = new System.Windows.Forms.Padding(5, 4, 5, 4);
             this.rdoSortName.Name = "rdoSortName";
-            this.rdoSortName.Size = new System.Drawing.Size(49, 17);
+            this.rdoSortName.Size = new System.Drawing.Size(69, 22);
             this.rdoSortName.TabIndex = 0;
             this.rdoSortName.TabStop = true;
             this.rdoSortName.Text = "名前";
@@ -208,9 +221,11 @@ namespace FileRename
             // 
             this.groupBox2.Controls.Add(this.ckModeSubtitle);
             this.groupBox2.Controls.Add(this.ckModeReplace);
-            this.groupBox2.Location = new System.Drawing.Point(275, 116);
+            this.groupBox2.Location = new System.Drawing.Point(458, 161);
+            this.groupBox2.Margin = new System.Windows.Forms.Padding(5, 4, 5, 4);
             this.groupBox2.Name = "groupBox2";
-            this.groupBox2.Size = new System.Drawing.Size(188, 38);
+            this.groupBox2.Padding = new System.Windows.Forms.Padding(5, 4, 5, 4);
+            this.groupBox2.Size = new System.Drawing.Size(313, 53);
             this.groupBox2.TabIndex = 8;
             this.groupBox2.TabStop = false;
             this.groupBox2.Text = "モード";
@@ -218,9 +233,10 @@ namespace FileRename
             // ckModeSubtitle
             // 
             this.ckModeSubtitle.AutoSize = true;
-            this.ckModeSubtitle.Location = new System.Drawing.Point(95, 15);
+            this.ckModeSubtitle.Location = new System.Drawing.Point(158, 21);
+            this.ckModeSubtitle.Margin = new System.Windows.Forms.Padding(5, 4, 5, 4);
             this.ckModeSubtitle.Name = "ckModeSubtitle";
-            this.ckModeSubtitle.Size = new System.Drawing.Size(80, 17);
+            this.ckModeSubtitle.Size = new System.Drawing.Size(116, 22);
             this.ckModeSubtitle.TabIndex = 1;
             this.ckModeSubtitle.Text = "サブタイトル";
             this.ckModeSubtitle.UseVisualStyleBackColor = true;
@@ -230,9 +246,10 @@ namespace FileRename
             this.ckModeReplace.AutoSize = true;
             this.ckModeReplace.Checked = true;
             this.ckModeReplace.CheckState = System.Windows.Forms.CheckState.Checked;
-            this.ckModeReplace.Location = new System.Drawing.Point(39, 15);
+            this.ckModeReplace.Location = new System.Drawing.Point(65, 21);
+            this.ckModeReplace.Margin = new System.Windows.Forms.Padding(5, 4, 5, 4);
             this.ckModeReplace.Name = "ckModeReplace";
-            this.ckModeReplace.Size = new System.Drawing.Size(50, 17);
+            this.ckModeReplace.Size = new System.Drawing.Size(70, 22);
             this.ckModeReplace.TabIndex = 0;
             this.ckModeReplace.Text = "置換";
             this.ckModeReplace.UseVisualStyleBackColor = true;
@@ -240,9 +257,10 @@ namespace FileRename
             // btnFolderDialog
             // 
             this.btnFolderDialog.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
-            this.btnFolderDialog.Location = new System.Drawing.Point(627, 38);
+            this.btnFolderDialog.Location = new System.Drawing.Point(1045, 53);
+            this.btnFolderDialog.Margin = new System.Windows.Forms.Padding(5, 4, 5, 4);
             this.btnFolderDialog.Name = "btnFolderDialog";
-            this.btnFolderDialog.Size = new System.Drawing.Size(50, 20);
+            this.btnFolderDialog.Size = new System.Drawing.Size(83, 28);
             this.btnFolderDialog.TabIndex = 9;
             this.btnFolderDialog.Text = "...";
             this.btnFolderDialog.UseVisualStyleBackColor = true;
@@ -251,9 +269,10 @@ namespace FileRename
             // btnUpdate
             // 
             this.btnUpdate.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
-            this.btnUpdate.Location = new System.Drawing.Point(499, 64);
+            this.btnUpdate.Location = new System.Drawing.Point(832, 89);
+            this.btnUpdate.Margin = new System.Windows.Forms.Padding(5, 4, 5, 4);
             this.btnUpdate.Name = "btnUpdate";
-            this.btnUpdate.Size = new System.Drawing.Size(178, 50);
+            this.btnUpdate.Size = new System.Drawing.Size(297, 69);
             this.btnUpdate.TabIndex = 10;
             this.btnUpdate.Text = "更新";
             this.btnUpdate.UseVisualStyleBackColor = true;
@@ -272,36 +291,44 @@ namespace FileRename
             this.clmCheck,
             this.clmBefore,
             this.clmAfter});
-            this.dgDisp.Location = new System.Drawing.Point(12, 160);
+            this.dgDisp.Location = new System.Drawing.Point(20, 222);
+            this.dgDisp.Margin = new System.Windows.Forms.Padding(5, 4, 5, 4);
             this.dgDisp.Name = "dgDisp";
-            this.dgDisp.Size = new System.Drawing.Size(665, 154);
+            this.dgDisp.RowHeadersWidth = 62;
+            this.dgDisp.Size = new System.Drawing.Size(1108, 213);
             this.dgDisp.TabIndex = 11;
             // 
             // clmCheck
             // 
             this.clmCheck.Frozen = true;
             this.clmCheck.HeaderText = "チェック";
+            this.clmCheck.MinimumWidth = 8;
             this.clmCheck.Name = "clmCheck";
             this.clmCheck.Width = 50;
             // 
             // clmBefore
             // 
             this.clmBefore.HeaderText = "変換前";
+            this.clmBefore.MinimumWidth = 8;
             this.clmBefore.Name = "clmBefore";
             this.clmBefore.ReadOnly = true;
+            this.clmBefore.Width = 150;
             // 
             // clmAfter
             // 
             this.clmAfter.HeaderText = "変換後";
+            this.clmAfter.MinimumWidth = 8;
             this.clmAfter.Name = "clmAfter";
             this.clmAfter.ReadOnly = true;
+            this.clmAfter.Width = 150;
             // 
             // btnExec
             // 
             this.btnExec.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
-            this.btnExec.Location = new System.Drawing.Point(499, 116);
+            this.btnExec.Location = new System.Drawing.Point(832, 161);
+            this.btnExec.Margin = new System.Windows.Forms.Padding(5, 4, 5, 4);
             this.btnExec.Name = "btnExec";
-            this.btnExec.Size = new System.Drawing.Size(178, 38);
+            this.btnExec.Size = new System.Drawing.Size(297, 53);
             this.btnExec.TabIndex = 12;
             this.btnExec.Text = "実行";
             this.btnExec.UseVisualStyleBackColor = true;
@@ -310,9 +337,10 @@ namespace FileRename
             // btnClose
             // 
             this.btnClose.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Right)));
-            this.btnClose.Location = new System.Drawing.Point(499, 320);
+            this.btnClose.Location = new System.Drawing.Point(832, 443);
+            this.btnClose.Margin = new System.Windows.Forms.Padding(5, 4, 5, 4);
             this.btnClose.Name = "btnClose";
-            this.btnClose.Size = new System.Drawing.Size(178, 38);
+            this.btnClose.Size = new System.Drawing.Size(297, 53);
             this.btnClose.TabIndex = 13;
             this.btnClose.Text = "閉じる";
             this.btnClose.UseVisualStyleBackColor = true;
@@ -320,9 +348,9 @@ namespace FileRename
             // 
             // FileRename
             // 
-            this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
+            this.AutoScaleDimensions = new System.Drawing.SizeF(10F, 18F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(689, 370);
+            this.ClientSize = new System.Drawing.Size(1148, 512);
             this.Controls.Add(this.btnClose);
             this.Controls.Add(this.btnExec);
             this.Controls.Add(this.dgDisp);
@@ -338,8 +366,11 @@ namespace FileRename
             this.Controls.Add(this.label1);
             this.Controls.Add(this.menuMain);
             this.MainMenuStrip = this.menuMain;
+            this.Margin = new System.Windows.Forms.Padding(5, 4, 5, 4);
             this.Name = "FileRename";
             this.Text = "FileRename";
+            this.FormClosed += new System.Windows.Forms.FormClosedEventHandler(this.FileRename_FormClosed);
+            this.Load += new System.EventHandler(this.FileRename_Load);
             this.menuMain.ResumeLayout(false);
             this.menuMain.PerformLayout();
             this.groupBox1.ResumeLayout(false);

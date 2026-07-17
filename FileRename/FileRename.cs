@@ -9,6 +9,7 @@ using System.Text;
 using System.Text.RegularExpressions;
 using System.Threading.Tasks;
 using System.Windows.Forms;
+using static System.Windows.Forms.VisualStyles.VisualStyleElement;
 
 namespace FileRename
 {
@@ -20,21 +21,29 @@ namespace FileRename
 
 
 
+        //------------------------------------------------------------------
+        // コンストラクター
+        //------------------------------------------------------------------
         public FileRename()
         {
             InitializeComponent();
+
+            // 初期値読み込み
+
+            // 
         }
 
 
         //------------------------------------------------------------------
         // メニュー
         //------------------------------------------------------------------
-
+        // 「終了」押下
         private void MenuEnd_Click(object sender, EventArgs e)
         {
             Close();
         }
 
+        // 「タイトル入力...」押下
         private void MenuTitle_Click(object sender, EventArgs e)
         {
             using(SubTitle st = new SubTitle())
@@ -322,6 +331,25 @@ namespace FileRename
         }
 
 
+        private void FileRename_FormClosed(object sender, FormClosedEventArgs e)
+        {
+            // テキストボックスの値を設定に代入
+            Properties.Settings.Default.Folder = txtFolder.Text;
+            Properties.Settings.Default.SearchString = txtSearch.Text;
+            Properties.Settings.Default.ReplaceString = txtReplace.Text;
+
+
+            // 設定ファイルに強制保存
+            Properties.Settings.Default.Save();
+        }
+
+        private void FileRename_Load(object sender, EventArgs e)
+        {
+            txtFolder.Text = Properties.Settings.Default.Folder;
+            txtSearch.Text = Properties.Settings.Default.SearchString;
+            txtReplace.Text = Properties.Settings.Default.ReplaceString;
+
+        }
     }
 
 
